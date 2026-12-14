@@ -15,3 +15,5 @@ kubectl-directpv_*
 # Graphify knowledge graph
 graphify-out/
 .graphifyignore
+.code-review-graph/
+*.log
