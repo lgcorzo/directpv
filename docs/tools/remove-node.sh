@@ -51,7 +51,7 @@ EOF
 
     NODE="$1"
 
-    if kubectl get --ignore-not-found=true csinode "${NODE}" -o go-template='{{range .spec.drivers}}{{if eq .name "directpv-min-io"}}{{.name}}{{break}}{{end}}{{end}}' | grep -q .; then
+    if grep -q . < <(kubectl get --ignore-not-found=true csinode "${NODE}" -o go-template='{{range .spec.drivers}}{{if eq .name "directpv-min-io"}}{{.name}}{{break}}{{end}}{{end}}'); then
         echo "node ${NODE} is still in use; remove node ${NODE} from DirectPV DaemonSet and try again"
         exit 255
     fi
