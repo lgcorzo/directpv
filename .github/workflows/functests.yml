@@ -6,6 +6,9 @@ on:
 
   pull_request:
     branches: [ master, devel ]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
 
 # This ensures that previous jobs for the PR are canceled when the PR is
 # updated.
@@ -24,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kube-version: ['v1.28.15', 'v1.29.14', 'v1.30.14', 'v1.31.14', 'v1.32.13', 'v1.33.9', 'v1.34.5', 'v1.35.2']
+        kube-version: ['v1.30.14', 'v1.31.14', 'v1.32.13', 'v1.33.9', 'v1.34.5', 'v1.35.2']
         os: [ubuntu-22.04, ubuntu-24.04]
 
     steps:
@@ -87,11 +90,6 @@ jobs:
           docker save example.org/test/sleep:v0.0.1 | sudo ctr -n k8s.io images import - || true
           docker save ghcr.io/lgcorzo/minio:latest | sudo ctr -n k8s.io images import - || true
           docker save minio/minio | sudo ctr -n k8s.io images import - || true
-
-      - name: Enable kustomize
-        if: contains(fromJson('["v1.28.15", "v1.29.14"]'), matrix.kube-version)
-        run: |
-          echo "KUSTOMIZE=true" >> $GITHUB_ENV
 
       - name: Run tests
         run: |
